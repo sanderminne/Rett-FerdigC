@@ -9,10 +9,20 @@
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
     "lint:fix": "pnpm -r lint:fix",
+    "lint:check": "pnpm -r lint --max-warnings 0",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r clean",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "fix:all": "pnpm lint:fix && pnpm format",
+    "check:all": "pnpm lint:check && pnpm format:check && pnpm typecheck && pnpm test",
+    "reset": "pnpm clean && pnpm install",
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "web:test": "pnpm --filter web test",
+    "core:dev": "pnpm --filter @rett-ferdig/core dev",
+    "core:build": "pnpm --filter @rett-ferdig/core build",
+    "core:test": "pnpm --filter @rett-ferdig/core test"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
